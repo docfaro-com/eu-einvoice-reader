@@ -30,6 +30,10 @@ An e-invoice is an XML file, and each country uses its own format. To show one t
 - **No PDF parsing.** For ZUGFeRD/Factur-X PDFs, take the embedded XML out with your PDF library and pass it in; `pickInvoiceXml` picks the right attachment (see below).
 - FatturaPA has no plausibility checks yet, and the simplified format (FatturaElettronicaSemplificata) is not supported.
 
+## Command line
+
+No code needed: [einvoice-check](https://github.com/docfaro-com/einvoice-check) wraps this library as a CLI (`npx github:docfaro-com/einvoice-check rechnung.xml`) and exits non-zero on rule errors, so it works in CI.
+
 ## Install
 
 ```sh
