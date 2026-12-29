@@ -30,5 +30,8 @@ assert.equal(JSON.parse(okRun.stdout).passed, 1);
 
 const badRun = spawnSync(process.execPath, [cliPath, 'check', badXml, '--json'], { encoding: 'utf8' });
 assert.equal(badRun.status, 1);
-assert.equal(JSON.parse(badRun.stdout).failed, 1);
+const badJson = JSON.parse(badRun.stdout);
+assert.equal(badJson.failed, 1);
+assert.ok(badJson.results[0].rulesFailed[0].rule && !badJson.results[0].rulesFailed[0].rule.includes('undefined'));
+assert.ok(badJson.results[0].rulesFailed[0].message);
 console.log('cli smoke test passed');

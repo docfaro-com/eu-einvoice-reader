@@ -28,7 +28,7 @@ for (const file of files) {
     console.log(`[ACCEPT -> ERP QUEUE] ${file} (${parsed.format})`);
   } else {
     console.log(`[QUARANTINE -> SUPPLIER FIX] ${file}`);
-    for (const c of plausibilityFails) console.log(`  * Plausibility ${c.id}: ${c.label}`);
-    for (const r of ruleFails) console.log(`  * Rule ${r.id}: ${r.title} | Fix: ${r.hint || 'check XML field'}`);
+    for (const c of plausibilityFails) console.log(`  * Plausibility [${c.rule}]: ${c.message}`);
+    for (const r of ruleFails) console.log(`  * Rule [${r.rule}${r.bt ? ' ' + r.bt : ''}]: ${r.message} | Fix: ${r.fix || 'check XML field'}`);
   }
 }

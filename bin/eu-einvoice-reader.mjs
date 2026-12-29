@@ -86,7 +86,7 @@ async function inspectOne(filePath, parser, lang) {
 
   const parsed = readInvoice(xmlBytes, { parser });
   const checks = checkInvoice(parsed, lang);
-  const checksFailed = checks.filter((c) => c.status === 'fail').map((c) => ({ id: c.id, label: c.label, detail: c.detail || '' }));
+  const checksFailed = checks.filter((c) => c.status === 'fail').map((c) => ({ rule: c.rule, message: c.message }));
 
   let rulesFailed = [];
   if (parsed.format === 'ubl' || parsed.format === 'cii') {
@@ -98,12 +98,12 @@ async function inspectOne(filePath, parser, lang) {
       rulesFailed = rep.findings
         .filter((f) => f.status === 'fail')
         .map((f) => ({
-          id: f.id,
-          title: f.title,
-          hint: f.hint || '',
-          expected: f.expected || '',
-          actual: f.actual || '',
-          docUrl: `https://docfaro.com/rules/${f.id.toLowerCase()}/?ref=oss-cli`,
+          rule: f.rule,
+          bt: f.bt || '',
+          message: f.message,
+          fix: f.fix || '',
+          detail: f.detail || '',
+          docUrl: `https://docfaro.com/rules/${encodeURIComponent(f.rule.toLowerCase())}/?ref=oss-cli`,
         }));
     }
   }
@@ -190,9 +190,9 @@ async function main() {
         process.stdout.write(`FAIL  ${r.file}  Parse error: ${r.error}\n`);
       } else {
         process.stdout.write(`FAIL  ${r.file}  [${r.profile || r.format}]  #${r.invoiceNumber || '-'}\n`);
-        for (const c of r.checksFailed) process.stdout.write(`      - [${c.id}] ${c.label}${c.detail ? ': ' + c.detail : ''}\n`);
+        for (const c of r.checksFailed) process.stdout.write(`      - [${c.rule}] ${c.message}\n`);
         for (const f of r.rulesFailed) {
-          process.stdout.write(`      - [${f.id}] ${f.title}${f.hint ? ' -> ' + f.hint : ''}\n`);
+          process.stdout.write(`      - [${f.rule}${f.bt ? ' / ' + f.bt : ''}] ${f.message}${f.detail ? ' (' + f.detail + ')' : ''}${f.fix ? ' -> ' + f.fix : ''}\n`);
           process.stdout.write(`        Ref: ${f.docUrl}\n`);
         }
       }
