@@ -10,6 +10,20 @@ The code was extracted from the free tools at [docfaro.com](https://docfaro.com)
 
 An e-invoice is an XML file, and each country uses its own format. To show one to a person, import it into accounting software, or check it before sending, you have to deal with UBL and CII syntax, the older ZUGFeRD 1.0 schema, FatturaPA lots, Facturae batches, KSeF's VAT rows, files encoded in ISO-8859-1, and signed envelopes around all of them. This library handles those details and gives you one object per format, with amounts kept as the exact strings from the XML.
 
+## CLI & GitHub Actions CI (New in 0.2.0)
+
+Pre-check single invoices or entire directories of `.xml`, `.p7m` and `.xsig` files in Node.js or CI without uploading financial documents anywhere:
+
+```bash
+npm install eu-einvoice-reader @xmldom/xmldom
+npx eu-einvoice-reader check ./invoices --lang de
+npx eu-einvoice-reader check ./invoices --json
+```
+
+- Exits `0` when all files pass plausibility and covered EN 16931 / XRechnung pre-checks, or `1` with rule IDs, fix hints, and reference URLs when issues are detected.
+- Ready-to-copy GitHub Actions workflow: [docs/github-actions-ci.md](./docs/github-actions-ci.md)
+- Need zero-upload browser batch export (up to 500 files -> Excel / CSV / DATEV format) or a custom ERP / On-Premise Integration Pilot? See [Docfaro Pro & Enterprise](https://docfaro.com/pro/?ref=oss-readme).
+
 ## Supported formats
 
 | Format | Syntax / versions | What you get | Try it online |

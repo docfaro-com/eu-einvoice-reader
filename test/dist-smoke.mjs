@@ -17,3 +17,18 @@ assert.equal(readInvoice(sample('faktura-ksef-przyklad.xml'), { parser }).format
 assert.equal(unwrapP7m(sample('fattura-esempio.xml.p7m')).contentKind, 'xml');
 assert.equal((await readSignedXml(sample('facturae-ejemplo.xsig'), { parser })).content.kind, 'facturae');
 console.log('dist smoke test passed');
+
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+const cliPath = fileURLToPath(new URL('../bin/eu-einvoice-reader.mjs', import.meta.url));
+const okXml = fileURLToPath(new URL('./samples/xrechnung-beispiel.xml', import.meta.url));
+const badXml = fileURLToPath(new URL('./samples/xrechnung-fehlerhaft.xml', import.meta.url));
+
+const okRun = spawnSync(process.execPath, [cliPath, 'check', okXml, '--json'], { encoding: 'utf8' });
+assert.equal(okRun.status, 0, okRun.stderr);
+assert.equal(JSON.parse(okRun.stdout).passed, 1);
+
+const badRun = spawnSync(process.execPath, [cliPath, 'check', badXml, '--json'], { encoding: 'utf8' });
+assert.equal(badRun.status, 1);
+assert.equal(JSON.parse(badRun.stdout).failed, 1);
+console.log('cli smoke test passed');
