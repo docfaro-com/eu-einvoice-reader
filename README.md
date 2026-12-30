@@ -24,6 +24,20 @@ npx eu-einvoice-reader check ./invoices --json
 - Ready-to-copy GitHub Actions workflow: [docs/github-actions-ci.md](./docs/github-actions-ci.md)
 - Need zero-upload browser batch export (up to 500 files -> Excel / CSV / DATEV format) or a custom ERP / On-Premise Integration Pilot? See [Docfaro Pro & Enterprise](https://docfaro.com/pro/?ref=oss-readme).
 
+### Start with the finding, not the format
+
+When a pre-check fails, keep the rule ID and fix the smallest matching field before changing the whole invoice:
+
+- **BR-DE-15** usually points to a missing buyer reference (`BT-10`). For German public-sector invoices this is commonly the customer's `Leitweg-ID`; confirm the value with the recipient instead of inventing one. The [BR-DE-15 guide](https://docfaro.com/de/regeln/BR-DE-15/?utm_source=github&utm_medium=readme&utm_campaign=rule-troubleshooting) shows the UBL and CII paths.
+- **BR-CO-15** is a tax-total arithmetic mismatch. Compare the taxable amount, tax category, rate and calculated tax amount before rounding the payable total. The [XRechnung error guide](https://docfaro.com/de/xrechnung-fehler/?utm_source=github&utm_medium=readme&utm_campaign=rule-troubleshooting) includes a five-cent comparison example.
+- **Other BR / BR-CO / BR-S findings** can be mapped to their business-term number with `coveredRules()`. Run the same directory again after the fix so CI catches a second invoice with the same defect:
+
+```bash
+npx eu-einvoice-reader check ./invoices --lang de
+```
+
+The browser [XRechnung validator](https://docfaro.com/de/xrechnung-validator/?utm_source=github&utm_medium=readme&utm_campaign=rule-troubleshooting) is useful for a quick local-file check; it does not upload the invoice and it is not a replacement for the official KoSIT validator.
+
 ## Supported formats
 
 | Format | Syntax / versions | What you get | Try it online |
