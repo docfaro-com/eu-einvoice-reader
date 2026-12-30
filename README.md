@@ -38,6 +38,15 @@ npx eu-einvoice-reader check ./invoices --lang de
 
 The browser [XRechnung validator](https://docfaro.com/de/xrechnung-validator/?utm_source=github&utm_medium=readme&utm_campaign=rule-troubleshooting) is useful for a quick local-file check; it does not upload the invoice and it is not a replacement for the official KoSIT validator.
 
+## Germany 2027-01-01 E-Rechnung Mandate & Browser Batch Tools
+
+Starting `2027-01-01`, German B2B issuers above EUR 800,000 prior-year turnover must issue structured EN 16931 invoices (`XRechnung` or `ZUGFeRD 2.x`), while every German business has already been required to receive and archive them since `2025-01-01`:
+
+- **Documentation & Format Matrix**: [docfaro-com.github.io/eu-einvoice-reader](https://docfaro-com.github.io/eu-einvoice-reader/)
+- **German 2027 Mandate Implementation Guide**: [E-Rechnung 2027 Pflicht & Fristen](https://docfaro.com/de/e-rechnung-empfangspflicht-2027/?utm_source=npmjs&utm_medium=readme&utm_campaign=eu_einvoice_reader_021)
+- **2027 XRechnung & ZUGFeRD Viewer Comparison**: [XRechnung & ZUGFeRD Viewer Vergleich 2027](https://docfaro.com/de/xrechnung-zugferd-viewer-vergleich/?utm_source=npmjs&utm_medium=readme&utm_campaign=eu_einvoice_reader_021)
+- **Zero-Upload Browser Batch Export (Excel / CSV / DATEV)**: [Docfaro Pro](https://docfaro.com/pro/?utm_source=npmjs&utm_medium=readme&utm_campaign=eu_einvoice_reader_021) includes a free 5-file batch ZIP trial, a **EUR 29/year Solo Annual Pass** (1 PC), **EUR 99/year Team Pro** (3 PCs), and a **EUR 149 Fast-Track Integration Pilot**.
+
 ## Supported formats
 
 | Format | Syntax / versions | What you get | Try it online |
