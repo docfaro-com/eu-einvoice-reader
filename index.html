@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>eu-einvoice-reader (v0.2.1) — Local XRechnung, ZUGFeRD, Peppol &amp; KSeF Parser &amp; Pre-Check CLI</title>
+  <meta name="description" content="Open-source TypeScript/Node.js &amp; browser parser and EN 16931 / XRechnung pre-check CLI for XRechnung, ZUGFeRD, Factur-X, Peppol BIS 3.0, FatturaPA, Facturae, KSeF FA(3), .p7m and .xsig. Ready for Germany's 2027-01-01 E-Rechnung mandate." />
+  <link rel="canonical" href="https://docfaro-com.github.io/eu-einvoice-reader/" />
+  <meta property="og:title" content="eu-einvoice-reader — Local EU E-Invoice Parser &amp; 2027 Pre-Check CLI" />
+  <meta property="og:description" content="Parse and pre-check XRechnung, ZUGFeRD, Factur-X, Peppol, FatturaPA, Facturae &amp; KSeF locally in Node.js, CI, or the browser. Zero cloud upload." />
+  <meta property="og:url" content="https://docfaro-com.github.io/eu-einvoice-reader/" />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "eu-einvoice-reader",
+        "version": "0.2.1",
+        "programmingLanguage": ["TypeScript", "JavaScript"],
+        "runtimePlatform": ["Node.js >= 22.12", "Web Browser"],
+        "codeRepository": "https://github.com/docfaro-com/eu-einvoice-reader",
+        "installUrl": "https://www.npmjs.com/package/eu-einvoice-reader",
+        "license": "https://opensource.org/licenses/MIT",
+        "dateModified": "2026-12-31",
+        "author": {
+          "@type": "Organization",
+          "name": "Docfaro",
+          "url": "https://docfaro.com/"
+        },
+        "description": "Zero-upload European e-invoice parser and 192-rule EN 16931 / XRechnung pre-check CLI supporting UBL 2.1, CII D16B, ZUGFeRD 2.x, Factur-X, Peppol BIS 3.0, FatturaPA, Facturae, KSeF FA(3), CAdES .p7m and XAdES .xsig."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I validate XRechnung and ZUGFeRD XML locally before Germany's 2027-01-01 E-Rechnung mandate?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Run npx eu-einvoice-reader check ./invoices --lang de in Node.js or GitHub Actions CI for automated 192-rule EN 16931 and XRechnung pre-checks, or open files directly in the zero-upload browser viewer at docfaro.com."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does eu-einvoice-reader or Docfaro upload financial invoices to external servers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Both the open-source eu-einvoice-reader package and the Docfaro web viewer parse XML, ZUGFeRD PDF attachments, .p7m, and .xsig envelopes 100% locally in memory with zero bytes uploaded."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can accounting teams batch-export XRechnung or ZUGFeRD invoices to Excel, CSV, or DATEV?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Docfaro includes a free 5-file batch ZIP trial right in the browser, with a Solo Annual Pass at EUR 29/year (1 PC) and Team Pro at EUR 99/year (3 PCs) for 500-file batch Excel/CSV/DATEV exports."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #0e1526;
+      --border: rgba(96, 165, 250, 0.22);
+      --text: #e5edf8;
+      --muted: #9fb0cc;
+      --accent: #60a5fa;
+      --accent2: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #102042 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    main { max-width: 960px; margin: 0 auto; padding: 56px 24px 80px; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.08);
+    }
+    h1 { font-size: clamp(2rem, 4vw, 2.85rem); line-height: 1.15; margin: 16px 0 14px; }
+    h2 { font-size: 1.45rem; margin-top: 44px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    p, li { color: var(--muted); }
+    strong { color: var(--text); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 32px; }
+    .btn {
+      display: inline-block;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+    }
+    .btn-primary { background: linear-gradient(135deg, #2563eb, #0284c7); color: #fff; border: none; }
+    .btn-secondary { background: var(--card); color: var(--text); }
+    pre {
+      background: #050811;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      overflow-x: auto;
+      color: #dbeafe;
+      font-size: 0.9rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0 28px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      font-size: 0.93rem;
+    }
+    th { background: rgba(37, 99, 235, 0.16); color: #fff; }
+    td { color: var(--muted); }
+    .footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.88rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="eyebrow">MIT Open Source · v0.2.1 · Updated 2026-12-31</span>
+    <h1>eu-einvoice-reader: Local European E-Invoice Parser &amp; 2027 Pre-Check CLI</h1>
+    <p><strong>eu-einvoice-reader</strong> parses European structured electronic invoices into clean JavaScript/TypeScript objects and runs 192 EN 16931 &amp; XRechnung business-rule pre-checks locally in Node.js, GitHub Actions CI, or the browser — with zero external uploads.</p>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://docfaro.com/xrechnung-viewer/?utm_source=github_pages&amp;utm_medium=docs&amp;utm_campaign=eu_einvoice_reader">Open Zero-Upload Browser Viewer</a>
+      <a class="btn btn-secondary" href="https://docfaro.com/de/e-rechnung-empfangspflicht-2027/?utm_source=github_pages&amp;utm_medium=docs&amp;utm_campaign=eu_einvoice_reader">Germany 2027-01-01 Mandate Guide (DE)</a>
+      <a class="btn btn-secondary" href="https://docfaro.com/de/xrechnung-zugferd-viewer-vergleich/?utm_source=github_pages&amp;utm_medium=docs&amp;utm_campaign=eu_einvoice_reader">2027 Viewer Comparison Matrix</a>
+      <a class="btn btn-secondary" href="https://www.npmjs.com/package/eu-einvoice-reader">npmjs.com/package/eu-einvoice-reader</a>
+      <a class="btn btn-secondary" href="https://github.com/docfaro-com/eu-einvoice-reader">GitHub Repository</a>
+    </div>
+
+    <h2>Quick Start: Node.js &amp; GitHub Actions CI Pre-Check</h2>
+    <p>Install from npm and pre-check directories of <code>.xml</code>, <code>.p7m</code>, and <code>.xsig</code> invoices before sending or booking:</p>
+    <pre><code>npm install eu-einvoice-reader @xmldom/xmldom
+npx eu-einvoice-reader check ./invoices --lang de
+npx eu-einvoice-reader check ./invoices --json</code></pre>
+
+    <h2>Supported European E-Invoice Formats (2027 Matrix)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Standard / Country</th>
+          <th>Syntax &amp; Versions</th>
+          <th>Local Pre-Check Coverage</th>
+          <th>Browser Tool (0 Bytes Uploaded)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>XRechnung (Germany 2027)</strong></td>
+          <td>UBL 2.1 &amp; CII D16B (2.x / 3.0.2)</td>
+          <td>192 EN 16931 + BR-DE rules (incl. BR-DE-15 Leitweg-ID, BR-CO-15 VAT)</td>
+          <td><a href="https://docfaro.com/xrechnung-viewer/?utm_source=github_pages&amp;utm_medium=table&amp;utm_campaign=eu_einvoice_reader">XRechnung Viewer</a> · <a href="https://docfaro.com/de/xrechnung-validator/?utm_source=github_pages&amp;utm_medium=table&amp;utm_campaign=eu_einvoice_reader">DE Validator</a></td>
+        </tr>
+        <tr>
+          <td><strong>ZUGFeRD / Factur-X (DE / FR)</strong></td>
+          <td>CII 1.0, 2.x, Factur-X 1.0 (MINIMUM to EXTENDED)</td>
+          <td>Embedded PDF XML selection + EN 16931 rule pre-check</td>
+          <td><a href="https://docfaro.com/zugferd-viewer/?utm_source=github_pages&amp;utm_medium=table&amp;utm_campaign=eu_einvoice_reader">ZUGFeRD Viewer</a> · <a href="https://docfaro.com/fr/validateur-factur-x/?utm_source=github_pages&amp;utm_medium=table&amp;utm_campaign=eu_einvoice_reader">Factur-X (FR)</a></td>
+        </tr>
+        <tr>
+          <td><strong>Peppol BIS Billing 3.0 (EU / BE)</strong></td>
+          <td>UBL 2.1 Invoice &amp; CreditNote + SBDH envelope</td>
+          <td>EN 16931 totals, VAT breakdown, Belgian KBO/BCE check digits</td>
+          <td><a href="https://docfaro.com/peppol-invoice-viewer/?utm_source=github_pages&amp;utm_medium=table&amp;utm_campaign=eu_einvoice_reader">Peppol Viewer</a></td>
+        </tr>
+        <tr>
+          <td><strong>FatturaPA &amp; .p7m (Italy)</strong></td>
+          <td>FPA12 / FPR12 1.2 + CAdES DER/Base64 .p7m</td>
+          <td>Multi-body lot extraction + nested CAdES envelope unwrap</td>
+          <td><a href="https://docfaro.com/fatturapa-viewer/?utm_source=github_pages&amp;utm_medium=table&amp;utm_campaign=eu_einvoice_reader">FatturaPA Viewer</a> · <a href="https://docfaro.com/p7m-viewer/?utm_source=github_pages&amp;utm_medium=table&amp;utm_campaign=eu_einvoice_reader">P7M Viewer</a></td>
+        </tr>
+        <tr>
+          <td><strong>Facturae &amp; .xsig (Spain)</strong></td>
+          <td>3.1, 3.2, 3.2.1, 3.2.2 + XAdES .xsig</td>
+          <td>Totals arithmetic, NIF &amp; IBAN check digits, DIR3 FACe units</td>
+          <td><a href="https://docfaro.com/facturae-viewer/?utm_source=github_pages&amp;utm_medium=table&amp;utm_campaign=eu_einvoice_reader">Facturae Viewer</a></td>
+        </tr>
+        <tr>
+          <td><strong>KSeF FA(3) &amp; FA(2) (Poland)</strong></td>
+          <td>KSeF FA(3) / FA(2) XML</td>
+          <td>VAT rate row arithmetic, NIP &amp; bank check digits, KOD I QR link</td>
+          <td><a href="https://docfaro.com/ksef-invoice-viewer/?utm_source=github_pages&amp;utm_medium=table&amp;utm_campaign=eu_einvoice_reader">KSeF Viewer</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>When to Use CLI vs. Docfaro Browser Batch &amp; ERP Pilot</h2>
+    <ul>
+      <li><strong>Developers &amp; CI Pipelines (MIT Free)</strong>: Use <code>eu-einvoice-reader</code> inside unit tests or GitHub Actions before dispatching XML invoices.</li>
+      <li><strong>Freelancers &amp; Accounting Teams (5-File Free Batch / EUR 29/yr Solo Pass)</strong>: Drop up to 500 mixed XRechnung/ZUGFeRD ZIPs into <a href="https://docfaro.com/pro/?utm_source=github_pages&amp;utm_medium=docs&amp;utm_campaign=eu_einvoice_reader">Docfaro Batch Pro</a> to export clean Excel, CSV, and DATEV-ready ledger tables locally without uploading client records.</li>
+      <li><strong>Custom ERP / On-Premise Integration Pilot (EUR 149)</strong>: White-label or self-host local validation workflows via the <a href="https://docfaro.com/pro/?utm_source=github_pages&amp;utm_medium=docs&amp;utm_campaign=eu_einvoice_reader#pilot">Docfaro Fast-Track Integration Pilot</a>.</li>
+    </ul>
+
+    <div class="footer">
+      Maintained by <a href="https://docfaro.com/">Docfaro</a> · MIT Licensed · Official KoSIT Schematron remains the legal reference validator for German public-sector tenders.
+    </div>
+  </main>
+</body>
+</html>
