@@ -2,6 +2,14 @@
 
 Read European e-invoices in the browser or in Node.js and turn them into plain JavaScript objects: XRechnung, ZUGFeRD and Factur-X (CII), Peppol BIS Billing 3.0 and other UBL 2.1 invoices, Italian FatturaPA, Spanish Facturae and Polish KSeF FA(3). It also runs a pre-check of the EN 16931 and XRechnung business rules with a plain-language explanation and fix hint for each finding, and opens signed `.p7m` (CAdES) and `.xsig` (XAdES) files.
 
+What will my bookkeeper get in Excel?
+
+[Download a sample workbook](examples/three-invoices-en.xlsx?raw=1) or [run the same three examples in your browser](https://docfaro.com/pro/?utm_source=github&utm_medium=readme&utm_campaign=ledger_demo_en#sample-batch). Two XRechnung XML files and one ZUGFeRD PDF produce three sheets: invoices, line items and VAT. Look up invoice `2026-1187` on each sheet before you try your own files. All three examples are fictional. The last one deliberately contains errors. A row in Excel does not mean an invoice passed validation.
+
+I built Docfaro and maintain this library. You can export up to five of your own supported files per batch without an account. Files stay in the browser. If you need larger batches, [see the one-PC and team options](https://docfaro.com/pro/?utm_source=github&utm_medium=readme&utm_campaign=ledger_plans_en#pricing-ladder).
+
+Für die Buchhaltung: [Excel-Muster herunterladen](examples/three-invoices-de.xlsx?raw=1) oder [die drei Musterrechnungen im Browser öffnen](https://docfaro.com/de/pro/?utm_source=github&utm_medium=readme&utm_campaign=ledger_demo_de#sample-batch). Suchen Sie die Rechnungsnummer `2026-1187` in den Blättern Rechnungen, Positionen und Umsatzsteuer. Die letzte XML-Datei enthält absichtlich Fehler. Der Export ersetzt keine Rechnungsprüfung.
+
 Everything runs locally. Invoice parsing has no runtime dependencies; the signature entry point uses [PKI.js](https://github.com/PeculiarVentures/PKI.js) and [ASN1.js](https://github.com/PeculiarVentures/ASN1.js).
 
 The code was extracted from the free tools at [docfaro.com](https://docfaro.com). Online version (no install, files are not uploaded): https://docfaro.com
